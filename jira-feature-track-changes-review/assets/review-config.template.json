@@ -1,0 +1,42 @@
+{
+  "title": "<Topic> — Jira Feature Review",
+  "lang": "en",
+  "storageKey": "<topic-slug>-track-changes-v1",
+  "reviewedAt": "<display date>",
+  "reviewer": { "name": "Copilot Review", "initials": "AI" },
+  "sources": [
+    { "id": "SOT", "label": "<Source of truth title (id)>", "url": "<url>", "notes": "<e.g. whiteboard: only search excerpt readable>" }
+  ],
+  "features": [
+    { "key": "PROJ-1", "snapshot": "jira-snapshots/PROJ-1.json" }
+  ],
+  "openDecisions": [
+    "<Question the user must decide before the card can be updated>"
+  ],
+  "items": [
+    {
+      "id": "proj1-example-replace",
+      "feature": "PROJ-1",
+      "field": "description",
+      "op": "replace",
+      "severity": "conflict",
+      "match": "<exact Jira Markdown substring, copied from the snapshot>",
+      "proposed": "<replacement text in Jira Markdown>",
+      "title": "<one-line finding>",
+      "rationale": "<what the source says and how the card differs>",
+      "evidence": [{ "source": "SOT", "confidence": "confirmed" }]
+    },
+    {
+      "id": "proj1-ac",
+      "feature": "PROJ-1",
+      "field": "acceptanceCriteria",
+      "op": "replace",
+      "severity": "missing",
+      "match": "<current AC text or placeholder>",
+      "proposed": "AC1 — Given …, when …, then ….\nAC2 — Given …, when …, then ….",
+      "title": "Formal AC missing",
+      "rationale": "<why the current AC is not testable>",
+      "evidence": [{ "source": "SOT", "confidence": "confirmed" }]
+    }
+  ]
+}
