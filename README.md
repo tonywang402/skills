@@ -7,6 +7,7 @@ Reusable workflows for AI coding agents. Each skill lives in its own directory, 
 | Skill | Purpose | Documentation |
 | --- | --- | --- |
 | `code-review-workspace` | Generate an offline, single-file HTML review workspace from a real Git diff to help reviewers understand changes and organize feedback | [SKILL.md](code-review-workspace/SKILL.md) |
+| `jira-feature-track-changes-review` | Compare Jira Feature/Story cards with their source of truth and produce a Word-style offline review page with tracked changes | [SKILL.md](jira-feature-track-changes-review/SKILL.md) |
 
 ### Code Review Workspace
 
@@ -14,6 +15,18 @@ Reusable workflows for AI coding agents. Each skill lives in its own directory, 
 - **Inspect the details:** explore GitHub-style diffs and per-file explanations of what changed and why, down to individual methods, components, and tests.
 - **Organize feedback:** add or edit line comments stored in the current browser and export them as Markdown with `Copy all`. Comments are not automatically posted to GitHub.
 - **Read offline:** the generated HTML uses no CDNs, external fonts, or APIs and supports switching between Chinese and English content.
+
+### Jira Feature Track Changes Review
+
+- **Compare the card with its sources:** review the Jira description and Acceptance Criteria against the relevant Confluence page or whiteboard, parent Capability/Epic, mock-ups, and decision comments.
+- **Review in context:** generate an offline HTML page that preserves the full original card and presents proposed insertions and deletions as tracked changes with anchored comment balloons.
+- **Keep decisions explicit:** accept or reject each finding, reply or resolve comments, and copy the review result for an Agent to apply. The review page does not write to Jira.
+
+To review a Jira Feature or Story, install the skill and ask your agent to compare the card with its source of truth, for example:
+
+> Use jira-feature-track-changes-review to compare PROJ-123 with its parent Capability and the linked Confluence requirements, then generate the review page.
+
+The workflow requires Node.js 18+ for the bundled scripts and an Atlassian MCP server with Jira/Confluence read access. Applying an accepted review to Jira is a separate, explicit step and requires Jira edit access. A browser tool or Playwright is needed for the documented browser checks.
 
 ## Installation
 
@@ -23,6 +36,12 @@ Run this command from the project where you want to use the skill:
 
 ```bash
 npx skills add tonywang402/skills --skill code-review-workspace
+```
+
+For Jira card review:
+
+```bash
+npx skills add tonywang402/skills --skill jira-feature-track-changes-review
 ```
 
 Follow the prompts to choose a target agent and installation scope. Skills are installed to the current project by default; add `-g` to make them available across projects.
